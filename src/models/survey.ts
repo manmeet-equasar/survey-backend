@@ -28,7 +28,6 @@ export interface ISurvey extends Document {
   description?: string;
   fields: IField[];
   status: SurveyStatus;
-  version: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -48,6 +47,7 @@ const fieldSchema = new Schema<IField>(
         "mcq_single",
         "mcq_multi",
         "image",
+        "description",
       ],
     },
     label: { type: String, required: true },
@@ -85,7 +85,6 @@ const surveySchema = new Schema<ISurvey>(
       enum: ["draft", "published"],
       default: "draft",
     },
-    version: { type: Number, default: 1 },
   },
   { timestamps: true },
 );

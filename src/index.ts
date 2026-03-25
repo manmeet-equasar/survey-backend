@@ -25,7 +25,7 @@ app.use(
 app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
-app.use("/api/survey", protect, surveyRoutes);
+app.use("/api/survey", surveyRoutes);
 connectDb();
 
 app.listen(process.env.PORT || 5000, () => {
