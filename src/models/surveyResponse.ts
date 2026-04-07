@@ -2,7 +2,8 @@ import mongoose, { Schema, Document, Types } from "mongoose";
 
 export interface IAnswer {
   fieldId: string;
-  value: string | number | string[] | null;
+  value: Schema.Types.Mixed;
+  itemId?: Schema.Types.ObjectId;
 }
 
 export interface ISurveyResponse extends Document {
@@ -13,6 +14,7 @@ export interface ISurveyResponse extends Document {
     ip?: string;
     userAgent?: string;
   };
+  orderId?: Types.ObjectId; // optional, for e-commerce integration
   createdAt: Date;
   updatedAt: Date;
 }
@@ -46,6 +48,10 @@ const surveyResponseSchema = new Schema<ISurveyResponse>(
     meta: {
       ip: { type: String },
       userAgent: { type: String },
+    },
+    orderId: {
+      type: Schema.Types.ObjectId,
+      index: true,
     },
   },
   { timestamps: true },

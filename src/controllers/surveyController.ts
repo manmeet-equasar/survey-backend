@@ -24,6 +24,31 @@ export const createSurvey = async (req: AuthRequest, res: Response) => {
   }
 };
 
+export const deleteSurvey = async (req: AuthRequest, res: Response) => {
+  try {
+    const { surveyId } = req.params;
+
+    const survey = await Survey.findOneAndDelete({
+      _id: surveyId,
+      userId: req.user?.id,
+    });
+
+    if (!survey) {
+      return res.status(404).json({
+        success: false,
+        message: "Survey not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Survey deleted successfully",
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: "Server error" });
+  }
+};
+
 export const updateSurvey = async (req: AuthRequest, res: Response) => {
   try {
     const { surveyId } = req.params;

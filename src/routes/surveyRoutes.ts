@@ -7,6 +7,7 @@ import {
   updateSurvey,
   getSurveySchema,
   getSurvey,
+  deleteSurvey,
 } from "../controllers/surveyController.js";
 import {
   createSurveyValidation,
@@ -27,6 +28,7 @@ router.patch(
 );
 router.get("/getAllSurveys", protect, getAllSurveys);
 router.get("/:surveyId", protect, getSurvey);
+router.delete("/deleteSurvey/:surveyId", protect, deleteSurvey);
 router.post("/:surveyId/fields", protect, addFieldValidation, addField);
 router.patch(
   "/:surveyId/fields/:fieldId/config",
