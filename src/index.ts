@@ -6,6 +6,7 @@ import { connectDb } from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import cookieParser from "cookie-parser";
 import surveyRoutes from "./routes/surveyRoutes.js";
+import surveyResponseRoutes from "./routes/surveyResponse.js";
 import { protect } from "./middlewares/auth.js";
 const app = express();
 app.use(express.json());
@@ -26,6 +27,7 @@ app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/survey", surveyRoutes);
+app.use("/api/surveyResponse", surveyResponseRoutes);
 connectDb();
 
 app.listen(process.env.PORT || 5000, () => {

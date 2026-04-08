@@ -4,6 +4,6 @@ import { submitResponseValidation } from "../middlewares/surveyValidation.js";
 
 const router = express.Router();
 
-router.put("/submitResponse/:surveyId", submitResponseValidation, submitResponse);
+router.post("/submit/:surveyId", submitResponseValidation, submitResponse);
 
 export default router;

@@ -194,7 +194,7 @@ export const getSurvey = async (req: AuthRequest, res: Response) => {
 
     const survey = await Survey.findOne({
       _id: surveyId,
-      userId: req.user?.id,
+      //userId: req.user?.id,
     });
 
     if (!survey) {
@@ -226,6 +226,7 @@ export const getSurveySchema = async (req: Request, res: Response) => {
 
     const survey = await Survey.findOne({
       _id: surveyId,
+      status: "published",
     }).select("-userId -__v");
 
     if (!survey) {

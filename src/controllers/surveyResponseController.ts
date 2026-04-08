@@ -9,9 +9,10 @@ export const submitResponse = async (
 ) => {
   try {
     const { surveyId } = req.params;
-    const { answers, respondedBy } = req.body as {
+    const { answers, respondedBy, orderId } = req.body as {
       answers: IAnswer[];
       respondedBy?: string;
+      orderId?: string;
     };
 
     // Check if survey exists and is published
@@ -65,6 +66,7 @@ export const submitResponse = async (
       respondedBy: respondedBy
         ? new mongoose.Types.ObjectId(respondedBy)
         : null,
+      orderId: orderId ? new mongoose.Types.ObjectId(orderId) : null,
       answers,
       meta: {
         ip: req.ip,

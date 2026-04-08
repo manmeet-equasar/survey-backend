@@ -27,7 +27,7 @@ router.patch(
   updateSurvey,
 );
 router.get("/getAllSurveys", protect, getAllSurveys);
-router.get("/:surveyId", protect, getSurvey);
+router.get("/:surveyId", getSurvey);
 router.delete("/deleteSurvey/:surveyId", protect, deleteSurvey);
 router.post("/:surveyId/fields", protect, addFieldValidation, addField);
 router.patch(
